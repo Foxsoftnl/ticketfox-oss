@@ -23,7 +23,7 @@ TicketFox is a service desk and IT service management (ITSM) application. It cov
 
 It is built for teams that work in it all day. Tickets, changes and assets open as cards in tabs, so you can keep several things open side by side. Lists and cards update live when a colleague changes something, and nearly everything can be done from the keyboard.
 
-![TicketFox home page with tasks, news and upcoming changes](docs/screenshots/home.png)
+![TicketFox home page with tasks, news, major incidents and upcoming changes](docs/screenshots/home.png)
 
 ## Features
 
@@ -67,6 +67,31 @@ It is built for teams that work in it all day. Tickets, changes and assets open 
 **Mobile**
 
 - TicketFox Mobile, a progressive web app for phones and tablets: tickets, assets with barcode scanning, tasks and push notifications
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/screenshots/ticket.png"><img src="docs/screenshots/ticket.png" alt="Ticket card with requester, details and timeline"></a><br><sub>Ticket card with the timeline of actions</sub></td>
+    <td width="50%"><a href="docs/screenshots/major-incident.png"><img src="docs/screenshots/major-incident.png" alt="Major incident with linked tickets"></a><br><sub>Major incident</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/change.png"><img src="docs/screenshots/change.png" alt="Extended change in the execution phase"></a><br><sub>Extended change with phases, activities and approvals</sub></td>
+    <td><a href="docs/screenshots/problem.png"><img src="docs/screenshots/problem.png" alt="Problem registered as known error with workaround"></a><br><sub>Problem with a known error and workaround</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/asset.png"><img src="docs/screenshots/asset.png" alt="Asset card of a laptop"></a><br><sub>Asset card, built from your own asset type</sub></td>
+    <td><a href="docs/screenshots/person.png"><img src="docs/screenshots/person.png" alt="Person card"></a><br><sub>Person card</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/knowledge.png"><img src="docs/screenshots/knowledge.png" alt="Knowledge article"></a><br><sub>Knowledge article</sub></td>
+    <td><a href="docs/screenshots/portal.png"><img src="docs/screenshots/portal.png" alt="Self-service portal home page"></a><br><sub>Self-service portal</sub></td>
+  </tr>
+  <tr>
+    <td><a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" alt="Login screen in the organisation's branding"></a><br><sub>Login screen in your own branding</sub></td>
+    <td></td>
+  </tr>
+</table>
 
 ## Self-hosting
 
