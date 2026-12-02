@@ -90,9 +90,9 @@ A self-hosted installation gets its own management page, on a separate port and 
 
 **Requirements (guideline)**
 
-- A Linux server with Docker and Docker Compose
+- A Linux server; the installer sets up Docker and everything else TicketFox needs
 - 2 CPU cores and 4 GB RAM for a typical service desk
-- A domain name and a reverse proxy with TLS
+- A domain name that points to the server
 - An SMTP server or Microsoft 365 mailbox for outgoing mail
 
 ## Hosted on ticketfox.cloud
