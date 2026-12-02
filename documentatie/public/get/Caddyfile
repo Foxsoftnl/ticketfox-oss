@@ -1,0 +1,20 @@
+# TicketFox — HTTPS met een automatisch certificaat van Let's Encrypt (eigen installatie).
+# Het domein komt uit .env (TICKETFOX_HOST). Live updates (Reverb) lopen via dezelfde poort naar de app.
+#   https://domein        productie
+#   https://domein:8443   acceptatie
+#   https://domein:9443   beheerpagina
+
+{$TICKETFOX_HOST} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}
+
+{$TICKETFOX_HOST}:8443 {
+	encode zstd gzip
+	reverse_proxy app:8081
+}
+
+{$TICKETFOX_HOST}:9443 {
+	encode zstd gzip
+	reverse_proxy app:9090
+}

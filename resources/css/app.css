@@ -1,0 +1,732 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+/* TicketFox Cloud (alleen als de map er is) */
+@source '../../cloud/resources/js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* Eén afrondingsschaal: velden/knoppen/blokken 8px, panelen/menu's 10px, grote vlakken 12px */
+    --radius-xl: calc(var(--radius) + 2px);
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 3px);
+    --radius-xs: 2px;
+    --radius-2xl: calc(var(--radius) + 4px);
+
+    /* TicketFox-huisstijl: navy is vast, de accentkleur (--brand) kiest de omgeving zelf */
+    --color-navy: #0b1f2e;
+    --color-navy-light: #15324a;
+    --color-brand: var(--primary);
+    --color-brand-light: var(--brand-light);
+    --color-brand-strong: var(--brand-strong);
+    --color-brand-soft: var(--brand-soft);
+    --color-brand-muted: var(--brand-muted);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: var(--brand, #f26514);
+    --brand-light: color-mix(in oklab, var(--primary), white 18%);
+    --brand-strong: color-mix(in oklab, var(--primary), black 18%);
+    --brand-soft: color-mix(in oklab, var(--primary) 9%, white);
+    --brand-muted: color-mix(in oklab, var(--primary) 22%, white);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: var(--brand-light);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 10px;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: color-mix(in oklab, var(--brand, #f26514), white 10%);
+    --primary-foreground: #ffffff;
+    --brand-soft: color-mix(in oklab, var(--primary) 16%, #0f172a);
+    --brand-muted: color-mix(in oklab, var(--primary) 30%, #0f172a);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* ------- Rijke tekst (verzoek/acties) ------- */
+/* Zoals Outlook: Enter = volgende regel zonder extra ruimte; een lege regel is precies één regel hoog */
+.tf-prose p {
+    margin: 0;
+}
+.tf-prose p:empty::before {
+    content: '\00a0';
+}
+/* Tabellen (kennisitems): rustige rasterlijnen, kopregel licht grijs */
+.tf-prose table {
+    border-collapse: collapse;
+    margin: 0.5em 0;
+    width: 100%;
+    table-layout: auto;
+}
+.tf-prose th,
+.tf-prose td {
+    border: 1px solid var(--color-gray-300, #d1d5db);
+    padding: 4px 8px;
+    vertical-align: top;
+    text-align: left;
+}
+.tf-prose th {
+    background: var(--color-gray-100, #f3f4f6);
+    font-weight: 600;
+}
+.dark .tf-prose th,
+.dark .tf-prose td {
+    border-color: #334155;
+}
+.dark .tf-prose th {
+    background: #1e293b;
+}
+.tf-prose th p,
+.tf-prose td p,
+.tf-article .tf-prose th p,
+.tf-article .tf-prose td p {
+    margin: 0;
+}
+.tf-prose .selectedCell {
+    background: color-mix(
+        in srgb,
+        var(--color-primary, #f26514) 12%,
+        transparent
+    );
+}
+/* Kennisitems en nieuws zijn artikelen: alinea's met wat ruimte ertussen */
+.tf-article p,
+.tf-article .tf-prose p {
+    margin: 0 0 0.6em;
+}
+.tf-article p:last-child,
+.tf-article .tf-prose p:last-child {
+    margin-bottom: 0;
+}
+.tf-prose h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0.6em 0 0.3em;
+}
+.tf-prose h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0.5em 0 0.25em;
+}
+.tf-prose ul {
+    list-style: disc;
+    padding-left: 1.4em;
+    margin: 0.3em 0;
+}
+.tf-prose ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+    margin: 0.3em 0;
+}
+.tf-prose blockquote {
+    border-left: 3px solid var(--color-gray-300);
+    padding-left: 0.75em;
+    color: var(--color-gray-600);
+    margin: 0.4em 0;
+}
+.tf-prose a {
+    color: var(--primary);
+    text-decoration: underline;
+}
+.tf-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 0.3em 0;
+    cursor: zoom-in;
+}
+.ProseMirror img {
+    cursor: default;
+}
+/* Afbeelding in de editor: grepen op de zijkanten en onderhoeken (alleen breedte, verhouding blijft altijd gelijk) */
+.tf-img-resize {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+}
+.tf-img-resize img {
+    display: block;
+    margin: 0.3em 0;
+}
+.tf-img-handle {
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+    background: var(--primary);
+    border: 1px solid #fff;
+    border-radius: 2px;
+    transition: opacity 0.1s;
+}
+.tf-img-resize:hover .tf-img-handle,
+.tf-img-resize.is-resizing .tf-img-handle,
+.ProseMirror-selectednode .tf-img-handle {
+    opacity: 1;
+}
+.tf-img-resize:hover img,
+.ProseMirror-selectednode img {
+    outline: 2px solid color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.tf-img-handle-l,
+.tf-img-handle-r {
+    top: 50%;
+    width: 7px;
+    height: 28px;
+    margin-top: -14px;
+    cursor: ew-resize;
+}
+.tf-img-handle-l {
+    left: -4px;
+}
+.tf-img-handle-r {
+    right: -4px;
+}
+.tf-img-handle-bl,
+.tf-img-handle-br {
+    bottom: -4px;
+    width: 11px;
+    height: 11px;
+}
+.tf-img-handle-bl {
+    left: -5px;
+    cursor: nesw-resize;
+}
+.tf-img-handle-br {
+    right: -5px;
+    cursor: nwse-resize;
+}
+.tf-prose code {
+    background: var(--color-gray-100);
+    padding: 0 0.25em;
+    border-radius: 3px;
+    font-size: 0.92em;
+}
+.tf-prose pre {
+    background: var(--color-gray-100);
+    padding: 0.5em;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+.dark .tf-prose blockquote {
+    border-color: var(--color-slate-600);
+    color: var(--color-slate-400);
+}
+.dark .tf-prose code,
+.dark .tf-prose pre {
+    background: var(--color-slate-800);
+}
+.tf-prose p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    color: var(--color-gray-400);
+    float: left;
+    height: 0;
+    pointer-events: none;
+}
+
+/* ------- Aaneengesloten knoppengroep ------- */
+.tf-button-group {
+    display: inline-flex;
+}
+.tf-button-group > * {
+    border-radius: 0 !important;
+}
+.tf-button-group > *:first-child {
+    border-top-left-radius: var(--radius-md) !important;
+    border-bottom-left-radius: var(--radius-md) !important;
+}
+.tf-button-group > *:last-child {
+    border-top-right-radius: var(--radius-md) !important;
+    border-bottom-right-radius: var(--radius-md) !important;
+}
+.tf-button-group > * + * {
+    margin-left: -1px;
+}
+.tf-button-group > *:focus-visible {
+    z-index: 1;
+}
+
+/* ------- Afdrukken: alleen de inhoud van het actieve tabblad ------- */
+@media print {
+    aside,
+    header,
+    [role='tab'],
+    nav,
+    button,
+    .tf-button-group {
+        display: none !important;
+    }
+    .absolute.inset-0.hidden {
+        display: none !important;
+    }
+    body,
+    .h-svh {
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .absolute.inset-0 {
+        position: static !important;
+        overflow: visible !important;
+    }
+}
+
+/* Alle tabellen: scheidingslijnen tussen kolommen en rijen + sleeprand per kolom */
+.tf-grid {
+    border-collapse: collapse;
+}
+.tf-grid > thead > tr > th,
+.tf-grid > tbody > tr > td {
+    border-right: 1px solid var(--color-gray-200);
+    border-bottom: 1px solid var(--color-gray-200);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tf-grid > thead > tr > th {
+    position: relative;
+    border-right-color: var(--color-gray-300);
+    border-bottom-color: var(--color-gray-300);
+}
+.tf-grid > thead > tr > th:last-child,
+.tf-grid > tbody > tr > td:last-child {
+    border-right: 0;
+}
+.tf-grid > tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+.dark .tf-grid > thead > tr > th,
+.dark .tf-grid > tbody > tr > td {
+    border-color: var(--color-slate-700);
+}
+/* Selectiekolom: alleen een vakje → vaste breedte, gecentreerd, nooit "…" */
+.tf-grid > thead > tr > th:has(> [role='checkbox']:only-child),
+.tf-grid > tbody > tr > td:has(> [role='checkbox']:only-child) {
+    /* Vakje met wat lucht tot de kolomlijnen (niet tegen de lijn aan) */
+    width: 2.75rem;
+    min-width: 2.75rem;
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+    text-align: center;
+    text-overflow: clip;
+    vertical-align: middle;
+}
+.tf-grid :is(th, td) > [role='checkbox']:only-child {
+    vertical-align: middle;
+}
+.tf-col-resize {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    z-index: 1;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+}
+.tf-col-resize:hover {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+/* @-vermeldingen: behandelaar = gekleurd label (krijgt notificatie), persoon = alleen kleur ter markering */
+.tf-prose [data-type='mention'] {
+    border-radius: 0.25rem;
+    padding: 0 0.15rem;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.tf-prose [data-type='mention'][data-id^='u:'] {
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+}
+.tf-prose [data-type='mention'][data-id^='p:'] {
+    color: #b45309;
+}
+.dark .tf-prose [data-type='mention'][data-id^='p:'] {
+    color: #fbbf24;
+}
+.tf-prose [data-type='mention']:hover,
+.tf-prose [data-autolink]:hover {
+    text-decoration: underline;
+}
+/* Automatisch herkende nummers (persoon, melding) */
+.tf-prose [data-autolink] {
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Contrast: duidelijke veldranden, zichtbare vinkjes,   */
+/* vaste (niet-themakleur) kleuren voor verzoek/omschrijving per kaart */
+/* ------------------------------------------------------------------ */
+:root {
+    --tf-field-border: #959ba5;
+    --tf-field-border-hover: #6b7280;
+    --tf-request-ticket: #d3e7f4;
+    --tf-request-problem: #fbe1ba;
+    --tf-request-change: #e0dcf0;
+}
+.dark {
+    --tf-field-border: #475569;
+    --tf-field-border-hover: #64748b;
+    --tf-request-ticket: #16324a;
+    --tf-request-problem: #4a3214;
+    --tf-request-change: #2f2a4a;
+}
+
+/* Invoervelden in het werkgebied: donkerdere rand, bijna rechte hoeken. Foutranden blijven rood. */
+.tf-work
+    :is(
+        input:not([type='checkbox']):not([type='radio']):not(
+                [type='color']
+            ):not([type='range']),
+        select,
+        textarea
+    ):not([class*='border-red']):not([class*='border-0']):not(
+        [class*='border-transparent']
+    ),
+.tf-work .tf-field:not([class*='border-red']) {
+    border-color: var(--tf-field-border);
+}
+/* Afronding voor álle velden, ook rood (verplicht en leeg): anders verspringt de hoek zodra een veld rood wordt */
+.tf-work
+    :is(
+        input:not([type='checkbox']):not([type='radio']):not(
+                [type='color']
+            ):not([type='range']),
+        select,
+        textarea
+    ):not([class*='border-0']):not([class*='border-transparent']),
+.tf-work .tf-field {
+    border-radius: var(--radius-md);
+}
+.tf-work
+    :is(input:not([type='checkbox']):not([type='radio']), select, textarea):not(
+        [class*='border-red']
+    ):not([class*='border-0']):not([class*='border-transparent']):hover:not(
+        :disabled
+    ),
+.tf-work .tf-field:not([class*='border-red']):hover {
+    border-color: var(--tf-field-border-hover);
+}
+/* Velden binnen een samengesteld veld (aanvullen, datum) hebben zelf geen rand */
+.tf-work .tf-field input {
+    border: 0 !important;
+}
+.tf-work .tf-editor:not([class*='border-red']) {
+    border-color: var(--tf-field-border);
+    border-radius: var(--radius-md);
+}
+.tf-work .tf-editor .tf-editor-toolbar {
+    background: #f6f7f8;
+}
+.dark .tf-work .tf-editor .tf-editor-toolbar {
+    background: transparent;
+}
+
+/* Vinkjes: duidelijk zichtbaar vak */
+.tf-work [data-slot='checkbox'][data-state='unchecked'] {
+    border-color: var(--tf-field-border-hover);
+    background: #fff;
+}
+.dark .tf-work [data-slot='checkbox'][data-state='unchecked'] {
+    background: transparent;
+}
+
+/* Verzoek / omschrijving: vaste kleur per kaartsoort, met ballonpuntje links */
+.tf-request {
+    position: relative;
+}
+.tf-request::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: -9px;
+    border-style: solid;
+    border-width: 7px 9px 7px 0;
+    border-color: transparent var(--tf-request-bg) transparent transparent;
+}
+.tf-request-ticket {
+    --tf-request-bg: var(--tf-request-ticket);
+    background: var(--tf-request-ticket);
+}
+.tf-request-problem {
+    --tf-request-bg: var(--tf-request-problem);
+    background: var(--tf-request-problem);
+}
+/* Een probleem heeft geen aanmelder: geen ballonpuntje naar links */
+.tf-request-problem::before {
+    display: none;
+}
+.tf-request-change {
+    --tf-request-bg: var(--tf-request-change);
+    background: var(--tf-request-change);
+}
+/* Een taak heeft ook geen aanmelder: zelfde kleur als activiteiten, zonder ballonpuntje */
+.tf-request-task {
+    --tf-request-bg: var(--tf-request-change);
+    background: var(--tf-request-change);
+}
+.tf-request-task::before {
+    display: none;
+}
+
+/* Typen in de ballon (nieuwe kaart / verzoek bewerken): de ballonkleur blijft zichtbaar achter de tekst */
+.tf-request .tf-editor {
+    background: transparent;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+.tf-work .tf-request .tf-editor .tf-editor-toolbar,
+.tf-request .tf-editor .tf-editor-toolbar {
+    background: rgb(255 255 255 / 0.45);
+}
+.dark .tf-request .tf-editor .tf-editor-toolbar {
+    background: rgb(0 0 0 / 0.15);
+}
+
+/* Verplicht veld niet ingevuld: alleen rood maken (geen foutregel eronder) */
+.tf-invalid
+    :is(
+        input:not([type='checkbox']):not([type='radio']),
+        select,
+        textarea,
+        .tf-field,
+        .tf-editor
+    ) {
+    border-color: rgb(248 113 113) !important;
+    background-color: rgb(254 242 242);
+}
+.dark
+    .tf-invalid
+    :is(
+        input:not([type='checkbox']):not([type='radio']),
+        select,
+        textarea,
+        .tf-field,
+        .tf-editor
+    ) {
+    background-color: rgb(69 10 10 / 0.3);
+}
+
+/* Behandelaarsscherm: geen laadbalk bovenin, het tabblad toont zelf dat het laadt */
+.tf-operator #nprogress {
+    display: none;
+}
+
+/* Alleen lezen (bv. gearchiveerde kaart): alle velden duidelijk grijs, ook keuzelijsten en samengestelde velden */
+.tf-work
+    fieldset:disabled
+    :is(
+        input:not([type='checkbox']):not([type='radio']),
+        select,
+        textarea,
+        .tf-field,
+        .tf-editor
+    ),
+.tf-readonly-block
+    :is(
+        input:not([type='checkbox']):not([type='radio']),
+        select,
+        textarea,
+        .tf-field,
+        .tf-editor
+    ) {
+    background-color: #eef0f2 !important;
+    color: #1f2937 !important;
+    cursor: not-allowed;
+}
+.tf-work fieldset:disabled .tf-field input,
+.tf-work .tf-field input:disabled {
+    background-color: transparent !important;
+}
+.dark
+    .tf-work
+    fieldset:disabled
+    :is(
+        input:not([type='checkbox']):not([type='radio']),
+        select,
+        textarea,
+        .tf-field,
+        .tf-editor
+    ),
+.dark
+    .tf-readonly-block
+    :is(
+        input:not([type='checkbox']):not([type='radio']),
+        select,
+        textarea,
+        .tf-field,
+        .tf-editor
+    ) {
+    background-color: #1e2329 !important;
+    color: #e2e8f0 !important;
+}
+.tf-readonly-block {
+    opacity: 0.7;
+}
+
+/* Alleen lezen: geen rode "verplicht en leeg"-markering (wijzigen kan toch niet) */
+.tf-work fieldset:disabled [class*='border-red'] {
+    border-color: var(--tf-field-border) !important;
+}
+.tf-work fieldset:disabled :is(.text-red-600, .text-red-500) {
+    color: inherit !important;
+}
+
+.tf-work fieldset:disabled :is(input, select, textarea),
+.tf-work :is(input, select, textarea):disabled,
+.tf-work .tf-field:has(input:disabled) {
+    opacity: 1 !important;
+}
+
+/*
+ * Compacte modus (persoonlijke voorkeur): invoervelden op kaarten minder hoog en dichter op elkaar.
+ * Niet smaller; tekstvakken en editors houden hun hoogte.
+ */
+html.tf-compact
+    .tf-work
+    :is(
+        input:not([type='checkbox']):not([type='radio']):not([type='file']),
+        select,
+        .tf-field,
+        button[role='combobox']
+    ) {
+    height: 1.5rem !important;
+    min-height: 1.5rem;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+html.tf-compact .tf-work .tf-field :is(input, button) {
+    height: 100% !important;
+    min-height: 0;
+}
+html.tf-compact .tf-work .h-7 {
+    height: 1.5rem;
+}
+/* Rijen met een label en een veld dichter op elkaar */
+html.tf-compact
+    .tf-work
+    :is(.space-y-1, .space-y-1\.5, .space-y-2)
+    > :where(.grid:has(> label), div:has(> .grid > label)) {
+    margin-block-end: 1px !important;
+}
+html.tf-compact .tf-work .grid:has(> label) > label {
+    padding-top: 0.125rem;
+}

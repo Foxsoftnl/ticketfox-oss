@@ -1,0 +1,91 @@
+# TicketFox — lokale ontwikkelomgeving
+# Start:  docker compose up -d
+# Open:   http://admin.ticketfox.localhost:8080  (beheerportaal)
+#         http://<tenant>.ticketfox.localhost:8080
+#         http://localhost:8025                  (Mailpit: opgevangen e-mail)
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: dev
+    image: ticketfox-php:dev
+    ports:
+      - "127.0.0.1:8080:8080"
+      # Meekijken vanaf een andere pc in het netwerk (http://<tenant>.<ip-met-streepjes>.nip.io:8095)
+      - "8095:8080"
+    volumes:
+      - .:/app
+    environment:
+      SERVER_NAME: ":8080"
+    depends_on:
+      pgsql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  queue:
+    image: ticketfox-php:dev
+    command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
+    volumes:
+      - .:/app
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # Geplande taken (automatisch afmelden, AVG-opschoning, …) voor alle omgevingen
+  scheduler:
+    image: ticketfox-php:dev
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - .:/app
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # Live updates (websockets). Browser verbindt op poort 8081 (ook vanaf het netwerk, voor meekijken).
+  reverb:
+    image: ticketfox-php:dev
+    command: ["php", "artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    volumes:
+      - .:/app
+    ports:
+      - "8081:8080"
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  pgsql:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ticketfox
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: ticketfox_central
+    ports:
+      - "127.0.0.1:54320:5432"
+    volumes:
+      - pgsql-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketfox -d ticketfox_central"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
+volumes:
+  pgsql-data:
+  redis-data:

@@ -1,0 +1,255 @@
+[
+ {
+  "dir": "getting-started",
+  "en": "Getting started",
+  "nl": "Aan de slag",
+  "pages": [
+   "navigating",
+   "search",
+   "keyboard-shortcuts",
+   "home-page",
+   "widgets",
+   "overviews",
+   "bookmarks",
+   "your-account",
+   "new-environment-checklist",
+   "modules",
+   "branding",
+   "error-codes"
+  ]
+ },
+ {
+  "dir": "tickets",
+  "en": "Tickets",
+  "nl": "Meldingen",
+  "pages": [
+   "overview",
+   "ticket-card",
+   "actions-and-timeline",
+   "system-actions-in-timeline",
+   "attachments",
+   "working-together",
+   "standard-solutions",
+   "time-spent",
+   "escalate",
+   "sub-tickets",
+   "major-incidents",
+   "resolve-and-close",
+   "bulk-actions",
+   "archive-and-delete",
+   "notifications",
+   "categories",
+   "priority-matrix",
+   "numbering",
+   "working-hours",
+   "mandatory-fields"
+  ]
+ },
+ {
+  "dir": "changes",
+  "en": "Changes",
+  "nl": "Wijzigingen",
+  "pages": [
+   "create",
+   "phases-and-approval",
+   "activities",
+   "links",
+   "calendar",
+   "time-and-costs",
+   "templates",
+   "settings"
+  ]
+ },
+ {
+  "dir": "problems",
+  "en": "Problems",
+  "nl": "Problemen",
+  "pages": [
+   "create-and-link",
+   "known-errors",
+   "resolve-and-close"
+  ]
+ },
+ {
+  "dir": "assets",
+  "en": "Assets",
+  "nl": "Assets",
+  "pages": [
+   "create-and-link",
+   "overview",
+   "relationship-views",
+   "link-to-problems-changes-knowledge",
+   "automatic-status",
+   "archive-and-delete",
+   "agreements",
+   "assets-in-portal",
+   "asset-types",
+   "permissions-per-asset-type",
+   "export-import-asset-types"
+  ]
+ },
+ {
+  "dir": "knowledge-base",
+  "en": "Knowledge base",
+  "nl": "Kennisbank",
+  "pages": [
+   "knowledge-articles",
+   "news"
+  ]
+ },
+ {
+  "dir": "self-service-portal",
+  "en": "Self-service portal",
+  "nl": "Selfserviceportal",
+  "pages": [
+   "set-up",
+   "access-for-requesters",
+   "portal-designer",
+   "services-and-forms",
+   "conditional-questions",
+   "ticket-form",
+   "manager-approval",
+   "view-as-operator"
+  ]
+ },
+ {
+  "dir": "email",
+  "en": "Email",
+  "nl": "E-mail",
+  "pages": [
+   "how-email-works",
+   "outgoing-microsoft-365",
+   "outgoing-google",
+   "outgoing-smtp",
+   "mail-import",
+   "mail-import-microsoft-365",
+   "mail-import-google",
+   "mail-import-imap",
+   "mail-import-per-address",
+   "spam-prevention",
+   "send-from-ticket",
+   "restrict-mail",
+   "troubleshooting"
+  ]
+ },
+ {
+  "dir": "automations",
+  "en": "Automations",
+  "nl": "Actiebeheer",
+  "pages": [
+   "how-automations-work",
+   "triggers-and-conditions",
+   "email-actions",
+   "sending-mode",
+   "confirmation-and-resolution-mail",
+   "satisfaction",
+   "email-branding"
+  ]
+ },
+ {
+  "dir": "planner",
+  "en": "Planner and tasks",
+  "nl": "Planning en taken",
+  "pages": [
+   "using-the-planner",
+   "appointments",
+   "planner-settings",
+   "schedules",
+   "tasks",
+   "task-series",
+   "task-board"
+  ]
+ },
+ {
+  "dir": "contracts",
+  "en": "Contracts",
+  "nl": "Contracten",
+  "pages": [
+   "contracts"
+  ]
+ },
+ {
+  "dir": "reports",
+  "en": "Reports",
+  "nl": "Rapportages",
+  "pages": [
+   "reports"
+  ]
+ },
+ {
+  "dir": "people",
+  "en": "People and operators",
+  "nl": "Personen en behandelaars",
+  "pages": [
+   "people-organisations-sites",
+   "locations",
+   "person-groups",
+   "suppliers",
+   "archive-and-delete",
+   "add-operator",
+   "operator-groups",
+   "permission-groups"
+  ]
+ },
+ {
+  "dir": "administration",
+  "en": "Settings and administration",
+  "nl": "Instellingen en beheer",
+  "pages": [
+   "general-settings",
+   "names-and-labels",
+   "lookup-lists",
+   "archive-reasons",
+   "import-from-excel",
+   "transfer-configuration",
+   "audit-log",
+   "gdpr",
+   "data-storage",
+   "acceptance-environment",
+   "updates-and-maintenance",
+   "export-import-environment",
+   "languages"
+  ]
+ },
+ {
+  "dir": "security",
+  "en": "Login and security",
+  "nl": "Inloggen en beveiliging",
+  "pages": [
+   "login-settings",
+   "sso-microsoft-entra",
+   "sso-openid-connect",
+   "account-locked",
+   "one-time-password",
+   "ip-restriction"
+  ]
+ },
+ {
+  "dir": "mobile",
+  "en": "Mobile app",
+  "nl": "Mobiele app",
+  "pages": [
+   "install-and-log-in",
+   "pin-and-shared-devices",
+   "tickets-and-views",
+   "create-ticket",
+   "update-ticket",
+   "send-email",
+   "search-and-people",
+   "assets-and-scanning",
+   "tasks",
+   "push-notifications",
+   "environment-settings"
+  ]
+ },
+ {
+  "dir": "self-hosting",
+  "en": "Self-hosting",
+  "nl": "Zelf hosten",
+  "pages": [
+   "installation",
+   "management-page",
+   "updating"
+  ]
+ }
+]

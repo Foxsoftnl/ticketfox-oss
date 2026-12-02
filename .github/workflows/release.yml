@@ -1,0 +1,28 @@
+name: release
+
+# Bij een versietag (v2026.12.0) een GitHub-release met de wijzigingen. De beheerpagina van een eigen installatie
+# leest de nieuwste release om te laten zien dat er een update is.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          PREV=$(git describe --tags --abbrev=0 "$TAG^" 2>/dev/null || true)
+          if [ -f "RELEASE_NOTES.md" ]; then NOTES=$(cat RELEASE_NOTES.md); else
+            NOTES=$(git log --pretty='- %s' ${PREV:+$PREV..}"$TAG" | head -50)
+          fi
+          gh release create "$TAG" --title "TicketFox $TAG" --notes "$NOTES" --verify-tag

@@ -1,0 +1,107 @@
+# TicketFox — eigen installatie (self-hosted). Wordt neergezet door de installer (install.sh) in /opt/ticketfox,
+# samen met .env. Bijwerken gaat via de beheerpagina of: docker compose pull && docker compose up -d
+#
+# HTTPS:
+#   - Automatisch (standaard): Caddy haalt een certificaat bij Let's Encrypt (poort 80 en 443 open, domein wijst hierheen).
+#     Start met: docker compose --profile https up -d
+#   - Eigen proxy (Nginx, Traefik, Cloudflare Tunnel, …): TicketFox luistert op poort ${TICKETFOX_HTTP_PORT:-8080}.
+
+name: ticketfox
+
+x-app: &app
+  image: ${TICKETFOX_IMAGE:-ghcr.io/foxsoftnl/ticketfox-oss}:${TICKETFOX_TAG:-latest}
+  env_file: .env
+  volumes:
+    - ./storage:/app/storage
+  depends_on:
+    pgsql:
+      condition: service_healthy
+    redis:
+      condition: service_started
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *app
+    ports:
+      # Productie, acceptatie en beheerpagina. Met de ingebouwde HTTPS (Caddy) blijven ze intern (127.0.0.1)
+      - "${TICKETFOX_HTTP_BIND:-127.0.0.1}:8080:8080"
+      - "${TICKETFOX_HTTP_BIND:-127.0.0.1}:8081:8081"
+      - "${TICKETFOX_HTTP_BIND:-127.0.0.1}:9090:9090"
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8080/up') === false ? 1 : 0);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  queue:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1", "--max-time=3600"]
+    environment:
+      TF_SKIP_CACHE: "1"
+
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      TF_SKIP_CACHE: "1"
+
+  reverb:
+    <<: *app
+    command: ["php", "artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    environment:
+      TF_SKIP_CACHE: "1"
+
+  pgsql:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    volumes:
+      - ./pgsql:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    volumes:
+      - ./redis:/data
+    restart: unless-stopped
+
+  # Update-hulpje voor de beheerpagina: voert "versie installeren" uit (zie updater.sh). Heeft toegang tot Docker.
+  updater:
+    image: docker:27-cli
+    command: ["sh", "/opt/ticketfox/updater.sh"]
+    environment:
+      TICKETFOX_DIR: /opt/ticketfox
+      COMPOSE_PROJECT_NAME: ticketfox
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/opt/ticketfox
+    restart: unless-stopped
+
+  # Ingebouwde HTTPS (Let's Encrypt). Alleen met: docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["https"]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+      # Acceptatie en beheerpagina
+      - "8443:8443"
+      - "9443:9443"
+    environment:
+      TICKETFOX_HOST: ${TICKETFOX_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data
+      - ./caddy/config:/config
+    depends_on:
+      - app
+    restart: unless-stopped

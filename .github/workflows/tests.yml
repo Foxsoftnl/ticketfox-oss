@@ -1,0 +1,71 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    services:
+      pgsql:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: ticketfox
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: ticketfox_testing
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ticketfox" --health-interval 5s --health-timeout 3s --health-retries 20
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: ticketfox
+      DB_PASSWORD: secret
+      WAYFINDER_COMMAND: php artisan wayfinder:generate --with-form
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pgsql, redis, intl, zip, gd, bcmath, exif
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Install
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          cp .env.example .env
+          php artisan key:generate
+          php artisan wayfinder:generate --with-form
+          npm ci --no-audit --no-fund
+
+      - name: Types
+        run: npx tsc --noEmit
+
+      # Tests zoals lokaal: met "Vite-ontwikkelserver" (public/hot), anders verwacht Inertia een assetversie (409)
+      - name: Tests
+        run: |
+          echo "http://localhost:5173" > public/hot
+          php artisan test
+          rm public/hot
+
+      - name: Build
+        run: npm run build

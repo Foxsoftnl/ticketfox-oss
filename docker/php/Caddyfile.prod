@@ -1,0 +1,35 @@
+{
+	frankenphp
+	auto_https off
+	admin off
+	servers {
+		# Achter Nginx Proxy Manager: echte bezoekers-IP uit X-Forwarded-For (alleen vanaf het eigen netwerk)
+		trusted_proxies static private_ranges
+	}
+}
+
+# Eén ingang voor alle hosts; Laravel/tenancy kiest de omgeving op de Host-header.
+# Eigen installatie: 8080 = productie, 8081 = acceptatie, 9090 = beheerpagina (de app kiest op de poort).
+:8080, :8081, :9090 {
+	root * /app/public
+	encode zstd br gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+
+	# Live updates (Reverb) via dezelfde poort
+	@reverb path /app/* /apps/*
+	handle @reverb {
+		reverse_proxy reverb:8080
+	}
+
+	# Gebouwde assets lang cachen (bestandsnamen bevatten een hash)
+	@build path /build/*
+	header @build Cache-Control "public, max-age=31536000, immutable"
+
+	php_server
+}

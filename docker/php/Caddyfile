@@ -1,0 +1,19 @@
+{
+	frankenphp
+	auto_https off
+	admin off
+}
+
+# Eén server-block voor álle hosts: Laravel/tenancy bepaalt de omgeving o.b.v. de Host-header.
+:8080 {
+	root * /app/public
+	encode zstd br gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	php_server
+}
