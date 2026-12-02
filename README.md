@@ -95,30 +95,38 @@ It is built for teams that work in it all day. Tickets, changes and assets open 
 
 ## Self-hosting
 
-TicketFox runs as a set of Docker containers. An installer for a single server is on its way:
+Install TicketFox on your own Linux server with one command:
 
 ```bash
-# Coming soon
-curl -fsSL https://get.ticketfox.cloud | bash
+curl -fsSL https://get.ticketfox.cloud | sudo bash
 ```
 
-Until the installer is available, see the [documentation](https://docs.ticketfox.cloud) for the current status.
+The installer sets up Docker and the TicketFox containers, and asks how TicketFox is reached: with a built-in web server and automatic HTTPS (Let's Encrypt), behind your own reverse proxy, or without a domain for a quick test. You then finish the setup in the browser: start fresh, or import an export from ticketfox.cloud or another server. The full guide is in the [installation documentation](https://docs.ticketfox.cloud/self-hosting/installation).
 
-**Management page (coming soon)**
-
-A self-hosted installation gets its own management page, on a separate port and with its own password. From there the administrator of the server can:
-
-- install updates when it suits you (Foxsoft publishes the updates)
-- create an acceptance environment, refresh it from production and delete it again
-- make backups and restore them
-- view the status and the log of the installation
+The Docker image is published as `ghcr.io/foxsoftnl/ticketfox-oss`.
 
 **Requirements (guideline)**
 
-- A Linux server; the installer sets up Docker and everything else TicketFox needs
+- A Linux server; on Debian and Ubuntu the installer also installs Docker
 - 2 CPU cores and 4 GB RAM for a typical service desk
 - A domain name that points to the server
 - An SMTP server or Microsoft 365 mailbox for outgoing mail
+
+**Management page**
+
+Every self-hosted installation has its own [management page](https://docs.ticketfox.cloud/self-hosting/management-page), with its own password, for the administrator of the server:
+
+- status and live performance of the server, database, queue and containers
+- updates: see the latest version and install it with one click
+- backups: every night automatically, encrypted, plus on demand; download and restore
+- an acceptance environment: create it as a copy of production, refresh it and delete it
+- the log, with a filter for errors
+
+| | With the built-in HTTPS | Own proxy or test |
+| --- | --- | --- |
+| TicketFox (production) | `https://<domain>` | `http://<server>:8080` |
+| Acceptance environment | `https://<domain>:8443` | `http://<server>:8081` |
+| Management page | `https://<domain>:9443` | `http://<server>:9090` |
 
 ## Hosted on ticketfox.cloud
 
