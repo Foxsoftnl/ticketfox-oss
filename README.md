@@ -79,6 +79,15 @@ curl -fsSL https://get.ticketfox.cloud | bash
 
 Until the installer is available, see the [documentation](https://docs.ticketfox.cloud) for the current status.
 
+**Management page (coming soon)**
+
+A self-hosted installation gets its own management page, on a separate port and with its own password. From there the administrator of the server can:
+
+- install updates when it suits you (Foxsoft publishes the updates)
+- create an acceptance environment, refresh it from production and delete it again
+- make backups and restore them
+- view the status and the log of the installation
+
 **Requirements (guideline)**
 
 - A Linux server with Docker and Docker Compose
@@ -88,7 +97,7 @@ Until the installer is available, see the [documentation](https://docs.ticketfox
 
 ## Hosted on ticketfox.cloud
 
-Don't want to run servers? [ticketfox.cloud](https://ticketfox.cloud) is the hosted version of TicketFox, run by the people who build it. It includes updates, backups, a mail server and an optional acceptance environment. You can move between self-hosted and ticketfox.cloud at any time with the environment export and import.
+Prefer not to run a server yourself? [ticketfox.cloud](https://ticketfox.cloud) is TicketFox hosted and maintained by Foxsoft. With the environment export and import you can move from self-hosted to ticketfox.cloud, and back again.
 
 ## Documentation
 
@@ -108,7 +117,9 @@ Bug reports, ideas, translations and pull requests are welcome. Read [CONTRIBUTI
 
 ## License
 
-TicketFox is free software, licensed under the [GNU Affero General Public License v3.0](LICENSE) with an additional term under section 7(b): if you distribute TicketFox or offer it to users over a network, the "Powered by Foxsoft TicketFox" notice and the TicketFox logo in the user interface must stay visible. See [LICENSE](LICENSE) for the exact wording.
+TicketFox is free software, licensed under the [GNU Affero General Public License version 3 only](LICENSE) (AGPL-3.0-only), with additional terms under section 7.
+
+In short: anyone may use, modify and share TicketFox, also to offer it to others over a network, provided that the "Powered by Foxsoft TicketFox" notice and the TicketFox logo always stay visible in the user interface. See [LICENSE](LICENSE) for the exact wording.
 
 ## Trademark
 
